@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    @apply bg-primary text-slate-50;
+  }
+  
+  body {
+    @apply font-sans antialiased overflow-x-hidden relative;
+    background-color: #0A0A0A; /* Very Dark Gray / Black */
+    background-image: linear-gradient(to bottom, #050510, #0A0A0A); /* Subtle Dark Blue to Black */
+    min-height: 100vh;
+  }
+
+  /* Star Animation Container */
+  .stars-container {
+    perspective: 1000px;
+  }
+
+  /* Static background stars for depth */
+  .static-star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Shooting Star (Comet Effect) - Diagonal from top-right to bottom-left */
+  .shooting-star {
+    position: absolute;
+    animation: shoot linear infinite;
+    opacity: 0;
+  }
+
+  .star-head {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9),
+                0 0 15px 3px rgba(255, 255, 255, 0.6);
+  }
+
+  .star-tail {
+    position: absolute;
+    top: 1.5px;
+    left: 3px;
+    width: 120px; /* Long tail */
+    height: 1.5px;
+    background: linear-gradient(to right, 
+      rgba(255, 255, 255, 0.9), 
+      rgba(255, 255, 255, 0.5) 30%,
+      rgba(255, 255, 255, 0) 100%);
+    transform-origin: left center;
+    transform: rotate(-45deg); /* Diagonal angle */
+  }
+
+  @keyframes shoot {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 0.8;
+    }
+    100% {
+      /* Move from top-right to bottom-left */
+      transform: translate(-100vw, 100vh);
+      opacity: 0;
+    }
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface/70 backdrop-blur-md border border-border;
+  }
+  
+  .glass-card {
+    @apply bg-surface/50 backdrop-blur-sm border border-white/5 hover:border-white/10 transition-colors;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand to-accent-violet;
+  }
+  
+  .text-gradient-subtle {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-slate-100 to-slate-400;
+  }
+}
+
+/* Refined Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full border-4 border-primary;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600;
+}
